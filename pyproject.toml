@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flw-test-suite"
+version = "0.1.0"
+description = "A minimal Python test suite scaffold for Flutterwave-related testing."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Proprietary" }
+authors = [
+  { name = "Your Name" }
+]
+keywords = ["testing", "flutterwave", "qa"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "License :: Other/Proprietary License",
+]
+dependencies = []
+
+[project.scripts]
+flw-test-suite = "flw_test_suite.cli:main"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
