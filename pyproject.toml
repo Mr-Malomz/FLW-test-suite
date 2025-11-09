@@ -1,29 +1,35 @@
 [build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
 
 [project]
 name = "flw-test-suite"
 version = "0.1.0"
-description = "A minimal Python test suite scaffold for Flutterwave-related testing."
+description = "Flutterwave API drift testing and utilities"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = { text = "Proprietary" }
 authors = [
-  { name = "Your Name" }
+  { name = "FLW Test Suite" }
 ]
-keywords = ["testing", "flutterwave", "qa"]
-classifiers = [
-  "Programming Language :: Python :: 3",
-  "Operating System :: OS Independent",
-  "License :: Other/Proprietary License",
+dependencies = [
+  "requests>=2.31",
+  "PyYAML>=6.0",
+  "python-dotenv>=1.0",
+  "deepdiff>=6.7"
 ]
-dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
 
 [project.scripts]
 flw-test-suite = "flw_test_suite.cli:main"
+flw-report = "flw_test_suite.summary_cli:main"
 
-[tool.pytest.ini_options]
-addopts = "-q"
-testpaths = ["tests"]
-
+[tool.hatch.build.targets.wheel]
+packages = [
+  "core",
+  "flw_test_suite",
+]

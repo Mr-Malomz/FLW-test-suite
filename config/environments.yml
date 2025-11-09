@@ -1,0 +1,8 @@
+test:
+  base_url: "https://api.flutterwave.com/v3"
+
+staging:
+  base_url: "https://f4b-main-staging-api.dev-flutterwave.com/v3"
+
+production:
+  base_url: "https://api.flutterwave.com/v3"

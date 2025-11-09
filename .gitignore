@@ -28,6 +28,7 @@ MANIFEST
 venv/
 ENV/
 env/
+.env
 
 # Unit test / coverage reports
 .pytest_cache/
@@ -44,4 +45,6 @@ coverage.xml
 
 # MacOS
 .DS_Store
+
+reports/
 

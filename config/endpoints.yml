@@ -1,0 +1,65 @@
+# MOBILE MONEY COLLECTIONS
+
+francophone_mobile_money_collections:
+  path: "/charges"
+  method: POST
+  query:
+    type: mobile_money_franco
+  required_params:
+    - amount
+    - currency
+    - phone_number
+    - country
+    - email
+    - tx_ref
+    - network
+
+  base_params:
+    amount: 150
+    email: example@email.com
+    tx_ref: "TX-{case}-{ts}-{rand4}"
+    phone_number: "0000000000"
+
+  countries:
+    - name: Burkina Faso
+      code: BF
+      currency: XOF
+      networks:
+        - ORANGEMONEY
+        - MOBICASH
+
+    - name: Cameroon
+      code: CM
+      currency: XAF
+      networks:
+        - MTN
+        - ORANGEMONEY
+
+    - name: "Côte D'Ivoire"
+      code: CI
+      currency: XOF
+      networks:
+        - MTN
+        - ORANGEMONEY
+        - MOOV
+        - WAVE
+
+    - name: Senegal
+      code: SN
+      currency: XOF
+      networks:
+        - ORANGEMONEY
+        - WAVE
+  optional_params:
+    - client_ip
+    - device_fingerprint
+    - fullname
+    - authorization_code
+    - meta
+  normalize_fields:
+    - id
+    - tx_ref
+    - flw_ref
+    - order_id
+    - device_fingerprint
+    - customer.id
